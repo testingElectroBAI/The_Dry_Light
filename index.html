@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Dry Light</title>
+<meta name="claude:search" content="The Dry Light is a scroll-told parallax story about a lighthouse in a desert where the sea disappeared. Scroll through a draining sea, a keepers’ ledger and the returning tide, then sign your name and light the lamp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat&family=Reenie+Beanie&family=Shadows+Into+Light&family=Homemade+Apple&family=Kalam&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--coral:#F06543;--foam:#E8E9EB;--bone:#E0DFD5;--ink:#313638;--sand:#F09D51;color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--foam);font:400 18px/1.6 Karla,system-ui,sans-serif;overflow-x:hidden}
+::selection{background:var(--coral);color:var(--ink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:4px}
+h1,h2,h3,.tale p,.ledger article p,.tide li,.signed{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.12;text-wrap:balance}
+.hero,.tide{position:relative;height:100svh;min-height:560px;overflow:hidden}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.title{position:absolute;top:max(64px,6%);width:100%;text-align:center;padding:0 20px}
+h1{font-size:clamp(3.4rem,11vw,6rem);color:var(--bone)}
+.title p{margin:16px auto 0;max-width:60ch;text-wrap:balance}
+.tale{min-height:100svh;display:grid;place-items:center;padding:20vh 24px}
+.tale p{font-size:clamp(1.8rem,4.2vw,3.4rem);line-height:1.35;max-width:24ch}
+.ledger{position:relative;overflow-x:auto}
+.track{display:flex;align-items:center;gap:9vw;width:max-content;min-height:100svh;padding:64px 8vw}
+.track h2{font-size:clamp(2.6rem,6vw,5rem);width:min(80vw,9em)}
+.tide ol{position:absolute;top:7%;left:6vw;right:6vw;list-style:none;max-width:560px}
+.tide li{font-size:clamp(1.4rem,2.8vw,2.3rem);margin-bottom:18px}
+.watch{min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:64px 24px;color:var(--ink)}
+.watch h2{font-size:clamp(2.4rem,6vw,4.5rem)}
+.lamp{width:96px;height:96px;border-radius:50%;background:var(--ink);transition:background .6s,box-shadow 1.2s cubic-bezier(.2,.8,.2,1)}
+.lit .lamp{background:var(--sand);box-shadow:0 12px 90px 34px var(--sand)}
+.signed{font-size:clamp(2.6rem,9vw,6rem);overflow-wrap:anywhere;margin:12px 0}
+.sign{display:grid;gap:12px;width:min(340px,80vw)}
+input,button{font:600 1rem Karla,system-ui,sans-serif;min-height:52px;padding:0 24px;border:2px solid var(--ink);border-radius:4px}
+input{background:var(--foam);color:var(--ink);caret-color:var(--coral);text-align:center}
+button{background:var(--ink);color:var(--foam);cursor:pointer}
+button:hover{background:var(--coral);color:var(--ink)}
+.sail{animation:billow 3.2s ease-in-out infinite alternate}.flag{animation:billow .7s ease-in-out infinite alternate}
+@keyframes billow{to{transform:scaleX(1.07)}}
+@media(prefers-reduced-motion:reduce){.sail,.flag{animation:none}}
+@media(prefers-reduced-motion:no-preference){.ledger{overflow:hidden}}
+.sky,.sky i{position:fixed;inset:0;z-index:-1}
+.sky{background:linear-gradient(#313638,#4a4450 30%,#765058 50%,#b0594a 68%,#dc704a 84%,#F09D51)}
+.sky i{opacity:var(--night,0);background:linear-gradient(#0f1420,#1c2638 60%,#35435a)}
+.sky i+i{opacity:var(--dawn,0);background:linear-gradient(#27314a,#5d5670 45%,#c07f72 75%,#f0b27a)}
+.scene{position:relative;container-type:size}
+.art{-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 90%,transparent)}
+.hull{transform:scale(.8)}
+@media(max-width:600px){.hull{transform:scale(.6)}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:250deg}
+.glow{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;--s:max(.0625cqw,.1111cqh);background:conic-gradient(from var(--a) at calc(50cqw + 130*var(--s)) calc(100cqh - 547*var(--s)),#0000,#ffe9b066 16deg,#0000 34deg 180deg,#ffe9b044 196deg,#0000 214deg);-webkit-mask-image:linear-gradient(#000 70%,#0000);mask-image:linear-gradient(#000 70%,#0000);animation:turn 9s linear infinite}
+.climax .glow{background:conic-gradient(from var(--a) at 50% 112%,#0000,#ffe9b055 14deg,#0000 30deg 180deg,#ffe9b055 194deg,#0000 210deg)}
+@keyframes turn{to{--a:610deg}}
+.year,.sound{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));z-index:9;background:#313638cc;color:var(--foam);border-radius:4px}
+.year{right:12px;padding:8px 14px;font-variant-numeric:tabular-nums}
+.sound{left:12px;min-height:44px;padding:0 14px}
+.track h2{width:min(80vw,9em)}
+.intro p{margin-top:20px}
+article{width:min(80vw,430px);min-height:470px;padding:32px 32px 24px;color:#33261c;display:flex;flex-direction:column;gap:16px;background:repeating-linear-gradient(#0000 0 37px,#7a5a3a55 37px 38px),radial-gradient(circle at 80% 15%,#b98a5233,#0000 30%),radial-gradient(#ecdcb8 55%,#c9a873);box-shadow:0 18px 40px #0007,inset 0 0 50px #8a5a2a55;transform:rotate(-1deg)}
+article:nth-of-type(even){transform:rotate(1.2deg)}
+article h3{font:inherit;font-size:1.5rem}
+.ledger article p{font:inherit;font-size:1.9rem;line-height:38px}
+article svg{width:70px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;margin-top:auto}
+article footer{font-size:1.4rem;text-align:right}
+.bar{position:absolute;bottom:24px;left:8vw;right:8vw;height:4px;background:var(--sand);transform-origin:left;transform:scaleX(0)}
+.climax{height:100svh;display:grid;place-items:center;padding:24px;overflow:hidden}
+.climax h2{font:400 clamp(3.2rem,11vw,9rem)/1.1 Gloock,serif;text-align:center;max-width:9em;background:linear-gradient(90deg,#E8E9EB 33%,#fff0b8 50%,#66708a 67%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.watch{background:linear-gradient(#e0dfd500,var(--bone) 220px);padding-top:240px}
+.watch canvas{width:min(360px,80vw);height:auto;box-shadow:0 18px 50px #0005}
+.watch div[aria-live]{display:grid;justify-items:center;gap:14px}
+@media(prefers-reduced-motion:reduce){.glow{animation:none}}
+</style></head><body><div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>/*APP*/</script></body></html>
